@@ -45,7 +45,7 @@ python -m venv venv
 ```
 
 ### 3. Install dependencies
-Installs numpy, scikit-learn, nltk and pytest from `requirements.txt`:
+Installs numpy, scikit-learn, nltk, pytest, fastapi and uvicorn from `requirements.txt`:
 ```
 pip install -r requirements.txt
 ```
@@ -65,6 +65,20 @@ python main.py
 * `"I want to become a doctor serving Native American communities"` returns
   American Indian Medical Scholarship (AIMS) first
 * `"engineering"` sorted by award amount lists the largest award first
+
+## Running the Web UI
+
+The frontend is a single page written in HTML, CSS and JavaScript (`static/`), served by a
+FastAPI backend (`app.py`) that calls the BM25 + LSA search engine.
+
+```
+python -m uvicorn app:app --reload
+```
+
+Then open http://127.0.0.1:8000 in a browser. Students can enter a search term and filter by
+GPA, education level, major and minimum award amount. Results show the scholarship name,
+amount, provider, description, deadline and website link, and can be sorted by relevance,
+deadline or award amount.
 
 ## Running Automated Tests
 

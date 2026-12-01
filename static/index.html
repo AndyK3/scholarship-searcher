@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Searcher</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Scholarship Searcher</h1>
+  </header>
+  <p class="tagline">Search for scholarships by keyword, major, GPA, or education level.</p>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <form id="search-form">
+        <h2>Search scholarships</h2>
+        <label for="q">Search term</label>
+        <input type="text" id="q" placeholder="e.g. computer science">
+        <button type="submit" class="btn-primary">Search scholarships</button>
+
+        <hr>
+
+        <h2>Filters</h2>
+        <label for="gpa">GPA (optional)</label>
+        <input type="number" id="gpa" placeholder="e.g. 3.5" step="0.01" min="0" max="5">
+
+        <label for="level">Education level</label>
+        <select id="level">
+          <option value="">Any</option>
+          <option value="high_school">High School</option>
+          <option value="undergraduate">Undergraduate</option>
+          <option value="graduate">Graduate</option>
+        </select>
+
+        <label for="major">Major / field of study</label>
+        <input type="text" id="major" placeholder="e.g. engineering">
+
+        <label for="min-amount">Minimum scholarship amount</label>
+        <select id="min-amount">
+          <option value="">Any</option>
+          <option value="1000">$1,000+</option>
+          <option value="5000">$5,000+</option>
+          <option value="10000">$10,000+</option>
+          <option value="25000">$25,000+</option>
+        </select>
+
+        <label class="checkbox">
+          <input type="checkbox" id="hide-expired" checked>
+          Hide expired deadlines
+        </label>
+
+        <button type="button" id="apply-filters" class="btn-secondary">Apply filters</button>
+        <a href="#" id="clear-filters" class="clear-link">Clear filters</a>
+      </form>
+    </aside>
+
+    <section class="results">
+      <div class="results-header">
+        <h2>Search Results</h2>
+        <div class="sort">
+          <label for="sort">Sort by:</label>
+          <select id="sort">
+            <option value="relevance">Relevance</option>
+            <option value="deadline">Deadline</option>
+            <option value="amount">Award amount</option>
+          </select>
+        </div>
+      </div>
+      <p id="results-title" class="results-title">Browse available scholarships.</p>
+      <p id="results-count" class="results-count"></p>
+      <div id="results-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
